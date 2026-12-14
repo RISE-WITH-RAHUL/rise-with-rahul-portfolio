@@ -628,4 +628,99 @@
             <p>Building responsive websites using modern web technologies and clean code.</p>
           </div>
 
-          <div class="glass-card skill-card 
+          <div class="glass-card skill-card reveal">
+            <div class="skill-icon">◈</div>
+            <h3>Digital Creativity</h3>
+            <p>Exploring creative concepts, digital tools and new ways to bring ideas to life.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <div class="reveal">
+          <div class="section-label">03 / SELECTED WORK</div>
+          <h2 class="section-title">My <span class="gradient">Portfolio.</span></h2>
+          <p class="section-description">A space for my creative work and digital projects.</p>
+        </div>
+
+        <div class="project-grid">
+          <div class="glass-card project-card reveal">
+            <div class="project-number">PROJECT / 01</div>
+            <h3>RISE WITH RAHUL</h3>
+            <p>A personal portfolio designed to showcase my creative and technical journey.</p>
+            <span class="project-status">PERSONAL PROJECT</span>
+          </div>
+
+          <div class="glass-card project-card reveal">
+            <div class="project-number">PROJECT / 02</div>
+            <h3>Creative Experiments</h3>
+            <p>Exploring digital creativity, web design and new ideas through hands-on projects.</p>
+            <span class="project-status">ONGOING</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="glass-card contact-card reveal">
+          <div class="section-label">04 / GET IN TOUCH</div>
+          <h3>Let's Build Something <span class="gradient">Great.</span></h3>
+          <p>Have an idea, a project or just want to connect? Follow my journey and let's stay connected.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://www.facebook.com/share/1FSLQMuWFi/"
+              target="_blank" rel="noopener noreferrer">Follow My Facebook Page ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 <strong>RISE WITH RAHUL</strong>. All rights reserved.
+    <br>Designed with creativity and purpose.
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".header") && navLinks.classList.contains("open")) {
+        navLinks.classList.remove("open");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(element => observer.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+  </script>
+</body>
+</html>
